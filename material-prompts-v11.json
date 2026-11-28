@@ -1,0 +1,19 @@
+{
+  "tool": "Built-in image_gen",
+  "reference": "assets/materials.png",
+  "shots": [
+    {
+      "asset": "assets/material-edge-v11.webp",
+      "prompt": "Use case: product-mockup. Asset type: 3:2 landscape macro image for an interactive custom-kitchen materials section. Input image: style and finish reference for the taupe cabinet side panel only. Make a photoreal studio close-up of the front corner of one taupe furniture carcass panel. Show in one physical, deliberately cut sample how the thin matching edge band follows the narrow front edge of the panel: at the near end a small cutaway exposes the neutral wood-particle core and a subtle hairline joining the applied edge band to it. The finished long edge is smooth and visually clean. Tight three-quarter view with the sample stretching diagonally across the middle of frame, key cross-section centered and comfortably inside the middle 70 percent, enough surrounding dark brown matte background for responsive cropping. Warm directional sidelight, realistic fine surface and no liquid glue, no floating arrows, no text, no labels, no logos, no other parts, no watermark. The illustrative joint is generic, do not assert an exact thickness or supplier."
+    },
+    {
+      "asset": "assets/material-top-v11.webp",
+      "prompt": "Use case: product-mockup. Asset type: 3:2 landscape macro image for an interactive custom-kitchen materials section. Input image: style and finish reference for its ivory countertop only. Create a photoreal studio close-up of one pale warm ivory solid-surface acrylic countertop sample, on top of the corner of a dark taupe kitchen cabinet. Show the broad finely speckled matte top and softly eased clean ivory edge in the same three-quarter view. The short end of the sample shows a clean, consistent ivory cross-section; the small corner is the clear focus, centered inside the middle 70 percent with crop room. Dark warm brown backdrop, amber soft directional side light, subtle shadows, tactile microtexture; matching the cinematic material render reference. Acrylic solid surface appearance, no dramatic marble veins, no tools, no water, no hands, no text, no labels, no logos, no watermark. Avoid suggesting a technical tolerance or brand."
+    },
+    {
+      "asset": "assets/material-drawer-v11.webp",
+      "prompt": "Use case: product-mockup. Asset type: 3:2 landscape macro image for an interactive custom-kitchen materials section. Input image: style and finish reference for its dark taupe cabinet and burgundy drawer front. Create a realistic three-quarter close-up of a single drawer pulled partway out of a kitchen cabinet, tight focus on where the slim dark metal runner meets the inner taupe carcass side. One visible flat screw head sits flush in a fixing hole of the metal runner; treat it as illustrative generic furniture hardware, with plausible scale and mechanically coherent parts. The burgundy matte front is visible toward the side and the empty drawer interior is visible. Center the important contact point and visible runner, with safe crop area around it. Soft warm directional studio light, rich dark warm gray and brown shadows, sharp material detail, no text, labels, brands, arrows, people or watermark.",
+      "refinement": "Use case: precise-object-edit. Input image: edit target. Keep this exact 3:2 close-up, cabinet color, burgundy drawer front, metal runner, camera position, lighting and crop. Change only the conspicuously oversized silver slotted fastener head at the left end of the metal runner. Replace it with a single small dark flush countersunk furniture screw with a subtle cross recess. The head diameter is about one fifth of the runner height. The rest of that section is intact dark metal. Match the material and lighting around it. No new components, text, labels, graphics or watermark."
+    }
+  ]
+}

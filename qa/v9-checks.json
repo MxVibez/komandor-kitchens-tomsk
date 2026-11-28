@@ -1,0 +1,82 @@
+{
+  "result": [
+    {
+      "width": 320,
+      "overflow": false,
+      "scrollable": true,
+      "cardWidth": 242,
+      "viewport": 320
+    },
+    {
+      "width": 360,
+      "overflow": false,
+      "scrollable": true,
+      "cardWidth": 282,
+      "viewport": 360
+    },
+    {
+      "width": 390,
+      "overflow": false,
+      "scrollable": true,
+      "cardWidth": 312,
+      "viewport": 390
+    },
+    {
+      "width": 430,
+      "overflow": false,
+      "scrollable": true,
+      "cardWidth": 352,
+      "viewport": 430
+    },
+    {
+      "width": 760,
+      "overflow": false,
+      "scrollable": true,
+      "cardWidth": 682,
+      "viewport": 760
+    },
+    {
+      "width": 761,
+      "overflow": false,
+      "scrollable": false,
+      "cardWidth": 370.921875,
+      "viewport": 761
+    },
+    {
+      "width": 1024,
+      "overflow": false,
+      "scrollable": false,
+      "cardWidth": 496.984375,
+      "viewport": 1024
+    },
+    {
+      "width": 1440,
+      "overflow": false,
+      "scrollable": false,
+      "cardWidth": 707.28125,
+      "viewport": 1440
+    },
+    {
+      "founder": {
+        "transform": "matrix(1, 0, 0, 1, -15.9816, 0)",
+        "weight": "700",
+        "font": "Oswald, sans-serif",
+        "y": 2632
+      },
+      "after": {
+        "transform": "matrix(1, 0, 0, 1, -24.6689, 0)",
+        "y": 2632
+      }
+    },
+    {
+      "menu": {
+        "open": true,
+        "opacity": 0,
+        "animation": "menu-appear",
+        "backdropAnimation": "menu-shade-in"
+      },
+      "reducedMotion": true
+    }
+  ],
+  "errors": []
+}

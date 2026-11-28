@@ -1,0 +1,293 @@
+{
+  "results": [
+    {
+      "width": 320,
+      "overflow": 0,
+      "invalid": [],
+      "guarantee": {
+        "text": "Своё производство и гарантия на изделие до 30 лет",
+        "left": 25,
+        "right": 295,
+        "lines": 1,
+        "font": "12.16px"
+      }
+    },
+    {
+      "width": 360,
+      "overflow": 0,
+      "invalid": [],
+      "guarantee": {
+        "text": "Своё производство и гарантия на изделие до 30 лет",
+        "left": 28,
+        "right": 332,
+        "lines": 1,
+        "font": "13.68px"
+      }
+    },
+    {
+      "width": 390,
+      "overflow": 0,
+      "invalid": [],
+      "guarantee": {
+        "text": "Своё производство и гарантия на изделие до 30 лет",
+        "left": 31,
+        "right": 359,
+        "lines": 1,
+        "font": "14.82px"
+      }
+    },
+    {
+      "width": 430,
+      "overflow": 0,
+      "invalid": [],
+      "guarantee": {
+        "text": "Своё производство и гарантия на изделие до 30 лет",
+        "left": 38,
+        "right": 392,
+        "lines": 1,
+        "font": "16px"
+      }
+    },
+    {
+      "width": 600,
+      "overflow": 0,
+      "invalid": [],
+      "guarantee": {
+        "text": "Своё производство и гарантия на изделие до 30 лет",
+        "left": 123,
+        "right": 477,
+        "lines": 1,
+        "font": "16px"
+      }
+    },
+    {
+      "width": 760,
+      "overflow": 0,
+      "invalid": [],
+      "guarantee": {
+        "text": "Своё производство и гарантия на изделие до 30 лет",
+        "left": 203,
+        "right": 557,
+        "lines": 1,
+        "font": "16px"
+      }
+    },
+    {
+      "width": 761,
+      "overflow": 0,
+      "invalid": [],
+      "guarantee": {
+        "text": "Своё производство и гарантия на изделие до 30 лет",
+        "left": 174,
+        "right": 587,
+        "lines": 1,
+        "font": "18px"
+      }
+    },
+    {
+      "width": 1024,
+      "overflow": 0,
+      "invalid": [],
+      "guarantee": {
+        "text": "Своё производство и гарантия на изделие до 30 лет",
+        "left": 317,
+        "right": 707,
+        "lines": 1,
+        "font": "17px"
+      }
+    },
+    {
+      "width": 1440,
+      "overflow": 0,
+      "invalid": [],
+      "guarantee": {
+        "text": "Своё производство и гарантия на изделие до 30 лет",
+        "left": 525,
+        "right": 915,
+        "lines": 1,
+        "font": "17px"
+      }
+    },
+    {
+      "timeline": 390,
+      "states": [
+        [
+          {
+            "lit": false,
+            "fill": 0,
+            "transform": "matrix(1, 0, 0, 0, 0, 0)"
+          },
+          {
+            "lit": false,
+            "fill": 0,
+            "transform": "matrix(1, 0, 0, 0, 0, 0)"
+          },
+          {
+            "lit": false,
+            "fill": 0,
+            "transform": "none"
+          }
+        ],
+        [
+          {
+            "lit": true,
+            "fill": 0.49929334745354803,
+            "transform": "matrix(1, 0, 0, 0.499293, 0, 0)"
+          },
+          {
+            "lit": false,
+            "fill": 0,
+            "transform": "matrix(1, 0, 0, 0, 0, 0)"
+          },
+          {
+            "lit": false,
+            "fill": 0,
+            "transform": "none"
+          }
+        ],
+        [
+          {
+            "lit": true,
+            "fill": 1,
+            "transform": "matrix(1, 0, 0, 1, 0, 0)"
+          },
+          {
+            "lit": true,
+            "fill": 0.49746413786463883,
+            "transform": "matrix(1, 0, 0, 0.497464, 0, 0)"
+          },
+          {
+            "lit": false,
+            "fill": 0,
+            "transform": "none"
+          }
+        ],
+        [
+          {
+            "lit": true,
+            "fill": 1,
+            "transform": "matrix(1, 0, 0, 1, 0, 0)"
+          },
+          {
+            "lit": true,
+            "fill": 1,
+            "transform": "matrix(1, 0, 0, 1, 0, 0)"
+          },
+          {
+            "lit": true,
+            "fill": 0,
+            "transform": "none"
+          }
+        ],
+        [
+          {
+            "lit": true,
+            "fill": 0.49929334745354803,
+            "transform": "matrix(1, 0, 0, 0.499293, 0, 0)"
+          },
+          {
+            "lit": false,
+            "fill": 0,
+            "transform": "matrix(1, 0, 0, 0, 0, 0)"
+          },
+          {
+            "lit": false,
+            "fill": 0,
+            "transform": "none"
+          }
+        ]
+      ]
+    },
+    {
+      "timeline": 1440,
+      "states": [
+        [
+          {
+            "lit": false,
+            "fill": 0,
+            "transform": "matrix(0, 0, 0, 1, 0, 0)"
+          },
+          {
+            "lit": false,
+            "fill": 0,
+            "transform": "matrix(0, 0, 0, 1, 0, 0)"
+          },
+          {
+            "lit": false,
+            "fill": 0,
+            "transform": "none"
+          }
+        ],
+        [
+          {
+            "lit": true,
+            "fill": 0.497977703576045,
+            "transform": "matrix(0.497978, 0, 0, 1, 0, 0)"
+          },
+          {
+            "lit": false,
+            "fill": 0,
+            "transform": "matrix(0, 0, 0, 1, 0, 0)"
+          },
+          {
+            "lit": false,
+            "fill": 0,
+            "transform": "none"
+          }
+        ],
+        [
+          {
+            "lit": true,
+            "fill": 1,
+            "transform": "matrix(1, 0, 0, 1, 0, 0)"
+          },
+          {
+            "lit": true,
+            "fill": 0.5018553425247738,
+            "transform": "matrix(0.501855, 0, 0, 1, 0, 0)"
+          },
+          {
+            "lit": false,
+            "fill": 0,
+            "transform": "none"
+          }
+        ],
+        [
+          {
+            "lit": true,
+            "fill": 1,
+            "transform": "matrix(1, 0, 0, 1, 0, 0)"
+          },
+          {
+            "lit": true,
+            "fill": 1,
+            "transform": "matrix(1, 0, 0, 1, 0, 0)"
+          },
+          {
+            "lit": true,
+            "fill": 0,
+            "transform": "none"
+          }
+        ],
+        [
+          {
+            "lit": true,
+            "fill": 0.497977703576045,
+            "transform": "matrix(0.497978, 0, 0, 1, 0, 0)"
+          },
+          {
+            "lit": false,
+            "fill": 0,
+            "transform": "matrix(0, 0, 0, 1, 0, 0)"
+          },
+          {
+            "lit": false,
+            "fill": 0,
+            "transform": "none"
+          }
+        ]
+      ]
+    }
+  ],
+  "errors": []
+}

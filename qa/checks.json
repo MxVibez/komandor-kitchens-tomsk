@@ -1,0 +1,117 @@
+{
+  "errors": [],
+  "states": [
+    {
+      "name": "evening-start",
+      "scrollY": 0,
+      "progress": "0.0000",
+      "titleY": "748",
+      "width": 1536,
+      "viewport": 1536
+    },
+    {
+      "name": "evening-scroll",
+      "scrollY": 300,
+      "progress": "0.4886",
+      "titleY": "846.9949072114504",
+      "width": 1536,
+      "viewport": 1536
+    },
+    {
+      "name": "evening-hidden",
+      "scrollY": 610,
+      "progress": "0.9935",
+      "titleY": "952.9740122870172",
+      "width": 1536,
+      "viewport": 1536
+    },
+    {
+      "name": "evening-return",
+      "scrollY": 0,
+      "progress": "0.0000",
+      "titleY": "748",
+      "width": 1536,
+      "viewport": 1536
+    },
+    {
+      "name": "mobile-390",
+      "width": 390,
+      "viewport": 390,
+      "title": {
+        "x": 43.938262939453125,
+        "y": 189.88839721679688,
+        "width": 302.1234130859375,
+        "height": 59.99998474121094,
+        "top": 189.88839721679688,
+        "right": 346.0616760253906,
+        "bottom": 249.8883819580078,
+        "left": 43.938262939453125
+      },
+      "button": {
+        "x": 72.5,
+        "y": 433.859375,
+        "width": 245,
+        "height": 58,
+        "top": 433.859375,
+        "right": 317.5,
+        "bottom": 491.859375,
+        "left": 72.5
+      }
+    },
+    {
+      "name": "mobile-360",
+      "width": 360,
+      "viewport": 360,
+      "title": {
+        "x": 40.55689239501953,
+        "y": 181.035888671875,
+        "width": 278.88623046875,
+        "height": 55,
+        "top": 181.035888671875,
+        "right": 319.44312286376953,
+        "bottom": 236.035888671875,
+        "left": 40.55689239501953
+      },
+      "button": {
+        "x": 57.5,
+        "y": 415.71875,
+        "width": 245,
+        "height": 58,
+        "top": 415.71875,
+        "right": 302.5,
+        "bottom": 473.71875,
+        "left": 57.5
+      }
+    },
+    {
+      "name": "mobile-430",
+      "width": 430,
+      "viewport": 430,
+      "title": {
+        "x": 48.43685531616211,
+        "y": 201.79957580566406,
+        "width": 333.1263427734375,
+        "height": 66.00001525878906,
+        "top": 201.79957580566406,
+        "right": 381.5631980895996,
+        "bottom": 267.7995910644531,
+        "left": 48.43685531616211
+      },
+      "button": {
+        "x": 92.5,
+        "y": 458.0625,
+        "width": 245,
+        "height": 58,
+        "top": 458.0625,
+        "right": 337.5,
+        "bottom": 516.0625,
+        "left": 92.5
+      }
+    }
+  ],
+  "dialogOpened": true,
+  "reduced": {
+    "height": 522,
+    "titleY": "748"
+  }
+}

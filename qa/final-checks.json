@@ -1,0 +1,124 @@
+[
+  {
+    "w": 1440,
+    "h": 900,
+    "t": "evening",
+    "overflow": false,
+    "heroHeight": 900,
+    "cta": {
+      "x": 580,
+      "y": 812.3125,
+      "width": 280,
+      "height": 58,
+      "top": 812.3125,
+      "right": 860,
+      "bottom": 870.3125,
+      "left": 580
+    }
+  },
+  {
+    "w": 1366,
+    "h": 768,
+    "t": "evening",
+    "overflow": false,
+    "heroHeight": 768,
+    "cta": {
+      "x": 543,
+      "y": 697.640625,
+      "width": 280,
+      "height": 55,
+      "top": 697.640625,
+      "right": 823,
+      "bottom": 752.640625,
+      "left": 543
+    }
+  },
+  {
+    "w": 390,
+    "h": 844,
+    "t": "evening",
+    "overflow": false,
+    "heroHeight": 549,
+    "cta": {
+      "x": 72.5,
+      "y": 470.1875,
+      "width": 245,
+      "height": 55,
+      "top": 470.1875,
+      "right": 317.5,
+      "bottom": 525.1875,
+      "left": 72.5
+    }
+  },
+  {
+    "w": 390,
+    "h": 844,
+    "t": "day",
+    "overflow": false,
+    "heroHeight": 549,
+    "cta": {
+      "x": 72.5,
+      "y": 470.1875,
+      "width": 245,
+      "height": 55,
+      "top": 470.1875,
+      "right": 317.5,
+      "bottom": 525.1875,
+      "left": 72.5
+    }
+  },
+  {
+    "w": 360,
+    "h": 800,
+    "t": "day",
+    "overflow": false,
+    "heroHeight": 507,
+    "cta": {
+      "x": 57.5,
+      "y": 427.9375,
+      "width": 245,
+      "height": 55,
+      "top": 427.9375,
+      "right": 302.5,
+      "bottom": 482.9375,
+      "left": 57.5
+    }
+  },
+  {
+    "w": 430,
+    "h": 932,
+    "t": "evening",
+    "overflow": false,
+    "heroHeight": 606,
+    "cta": {
+      "x": 92.5,
+      "y": 526.515625,
+      "width": 245,
+      "height": 55,
+      "top": 526.515625,
+      "right": 337.5,
+      "bottom": 581.515625,
+      "left": 92.5
+    }
+  },
+  {
+    "demoForm": "Это демонстрация формы. Заявка не отправлена. Подключение приёма заявок будет следующим этапом."
+  },
+  {
+    "focus": {
+      "outline": "none",
+      "shadow": "none"
+    }
+  },
+  {
+    "selectedDay": "day"
+  },
+  {
+    "hour": 8,
+    "autoTheme": "day"
+  },
+  {
+    "hour": 22,
+    "autoTheme": "evening"
+  }
+]

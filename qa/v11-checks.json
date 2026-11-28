@@ -1,0 +1,303 @@
+{
+  "screens": [
+    {
+      "width": 320,
+      "overflow": 0,
+      "tabRows": 1,
+      "heading": "Какой будет ваша кухня?",
+      "lines": 1
+    },
+    {
+      "width": 360,
+      "overflow": 0,
+      "tabRows": 1,
+      "heading": "Какой будет ваша кухня?",
+      "lines": 1
+    },
+    {
+      "width": 390,
+      "overflow": 0,
+      "tabRows": 1,
+      "heading": "Какой будет ваша кухня?",
+      "lines": 1
+    },
+    {
+      "width": 430,
+      "overflow": 0,
+      "tabRows": 1,
+      "heading": "Какой будет ваша кухня?",
+      "lines": 1
+    },
+    {
+      "width": 486,
+      "overflow": 0,
+      "tabRows": 1,
+      "heading": "Какой будет ваша кухня?",
+      "lines": 1
+    },
+    {
+      "width": 760,
+      "overflow": 0,
+      "tabRows": 1,
+      "heading": "Какой будет ваша кухня?",
+      "lines": 1
+    },
+    {
+      "width": 761,
+      "overflow": 0,
+      "tabRows": 1,
+      "heading": "Какой будет ваша кухня?",
+      "lines": 2
+    },
+    {
+      "width": 1024,
+      "overflow": 0,
+      "tabRows": 1,
+      "heading": "Какой будет ваша кухня?",
+      "lines": 2
+    },
+    {
+      "width": 1440,
+      "overflow": 0,
+      "tabRows": 1,
+      "heading": "Какой будет ваша кухня?",
+      "lines": 2
+    }
+  ],
+  "views": [
+    "top",
+    "drawer",
+    "overview"
+  ],
+  "coldMobileHero": {
+    "initial": [
+      {
+        "file": "foreground-cutout.png",
+        "bytes": 1059009
+      },
+      {
+        "file": "foreground-mobile.png",
+        "bytes": 907049
+      },
+      {
+        "file": "hero-evening-clean.png",
+        "bytes": 1614101
+      },
+      {
+        "file": "hero-day-contrast.png",
+        "bytes": 1856915
+      },
+      {
+        "file": "hero-mobile-evening.png",
+        "bytes": 1827368
+      },
+      {
+        "file": "hero-mobile-day-contrast.png",
+        "bytes": 1952509
+      }
+    ],
+    "bytes": 9216951
+  },
+  "motion": {
+    "mid": {
+      "opacity": 0,
+      "duration": "0.33s, 0.65s",
+      "transform": "matrix(1.09, 0, 0, 1.09, 0, 0)"
+    },
+    "end": {
+      "opacity": 1,
+      "duration": "0.33s, 0.65s",
+      "transform": "matrix(1, 0, 0, 1, 0, 0)"
+    }
+  },
+  "laptop": [
+    {
+      "width": 761,
+      "height": 844,
+      "headings": [
+        {
+          "selector": "#projects h2",
+          "lines": 1,
+          "fits": true
+        },
+        {
+          "selector": "#production h2",
+          "lines": 1,
+          "fits": true
+        },
+        {
+          "selector": "#process h2",
+          "lines": 1,
+          "fits": true
+        }
+      ],
+      "buttons": [
+        {
+          "width": 310,
+          "centerDelta": 0.0078125
+        },
+        {
+          "width": 244.40625,
+          "centerDelta": 0
+        }
+      ]
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "headings": [
+        {
+          "selector": "#projects h2",
+          "lines": 1,
+          "fits": true
+        },
+        {
+          "selector": "#production h2",
+          "lines": 1,
+          "fits": true
+        },
+        {
+          "selector": "#process h2",
+          "lines": 1,
+          "fits": true
+        }
+      ],
+      "buttons": [
+        {
+          "width": 310,
+          "centerDelta": 0.0078125
+        },
+        {
+          "width": 349.609375,
+          "centerDelta": 0
+        }
+      ]
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "headings": [
+        {
+          "selector": "#projects h2",
+          "lines": 1,
+          "fits": true
+        },
+        {
+          "selector": "#production h2",
+          "lines": 1,
+          "fits": true
+        },
+        {
+          "selector": "#process h2",
+          "lines": 1,
+          "fits": true
+        }
+      ],
+      "buttons": [
+        {
+          "width": 320,
+          "centerDelta": 0.0078125
+        },
+        {
+          "width": 452.015625,
+          "centerDelta": 0
+        }
+      ]
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "headings": [
+        {
+          "selector": "#projects h2",
+          "lines": 1,
+          "fits": true
+        },
+        {
+          "selector": "#production h2",
+          "lines": 1,
+          "fits": true
+        },
+        {
+          "selector": "#process h2",
+          "lines": 1,
+          "fits": true
+        }
+      ],
+      "buttons": [
+        {
+          "width": 341.5,
+          "centerDelta": 0.0078125
+        },
+        {
+          "width": 486.421875,
+          "centerDelta": 0
+        }
+      ]
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "headings": [
+        {
+          "selector": "#projects h2",
+          "lines": 1,
+          "fits": true
+        },
+        {
+          "selector": "#production h2",
+          "lines": 1,
+          "fits": true
+        },
+        {
+          "selector": "#process h2",
+          "lines": 1,
+          "fits": true
+        }
+      ],
+      "buttons": [
+        {
+          "width": 360,
+          "centerDelta": 0.0078125
+        },
+        {
+          "width": 516.015625,
+          "centerDelta": 0
+        }
+      ]
+    },
+    {
+      "width": 1536,
+      "height": 960,
+      "headings": [
+        {
+          "selector": "#projects h2",
+          "lines": 1,
+          "fits": true
+        },
+        {
+          "selector": "#production h2",
+          "lines": 1,
+          "fits": true
+        },
+        {
+          "selector": "#process h2",
+          "lines": 1,
+          "fits": true
+        }
+      ],
+      "buttons": [
+        {
+          "width": 360,
+          "centerDelta": 0.0078125
+        },
+        {
+          "width": 554.40625,
+          "centerDelta": 0.0078125
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "failedRequests": []
+}

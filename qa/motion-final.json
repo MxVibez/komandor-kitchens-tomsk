@@ -1,0 +1,85 @@
+{
+  "errors": [],
+  "results": [
+    {
+      "w": 1536,
+      "y": 0,
+      "desktopY": "584",
+      "mobileY": "760",
+      "overflow": false
+    },
+    {
+      "w": 1536,
+      "y": 300,
+      "desktopY": "762.5474638377175",
+      "mobileY": "914.4194281839718",
+      "overflow": false
+    },
+    {
+      "w": 1536,
+      "y": 0,
+      "desktopY": "584.000115503557",
+      "mobileY": "760.0000998949682",
+      "overflow": false
+    },
+    {
+      "w": 1536,
+      "founderBefore": {
+        "transform": "matrix(1, 0, 0, 1, -6.25436, 0)",
+        "playState": "running",
+        "text": "АЛЕКСЕЙ МАНСУРОВАЛЕКСЕЙ МАНСУРОВ",
+        "scrollY": 4040
+      },
+      "founderAfter": {
+        "transform": "matrix(1, 0, 0, 1, -54.5891, 0)",
+        "playState": "running",
+        "text": "АЛЕКСЕЙ МАНСУРОВАЛЕКСЕЙ МАНСУРОВ",
+        "scrollY": 4040
+      },
+      "movesWithoutScroll": true
+    },
+    {
+      "w": 390,
+      "y": 0,
+      "desktopY": "584",
+      "mobileY": "760",
+      "overflow": false
+    },
+    {
+      "w": 390,
+      "y": 95,
+      "desktopY": "670.7456897607868",
+      "mobileY": "835.0232992525724",
+      "overflow": false
+    },
+    {
+      "w": 390,
+      "y": 0,
+      "desktopY": "584.0000337962254",
+      "mobileY": "760.0000292291678",
+      "overflow": false
+    },
+    {
+      "w": 390,
+      "founderBefore": {
+        "transform": "matrix(1, 0, 0, 1, -4.21204, 0)",
+        "playState": "running",
+        "text": "АЛЕКСЕЙ МАНСУРОВАЛЕКСЕЙ МАНСУРОВ",
+        "scrollY": 3586
+      },
+      "founderAfter": {
+        "transform": "matrix(1, 0, 0, 1, -36.37, 0)",
+        "playState": "running",
+        "text": "АЛЕКСЕЙ МАНСУРОВАЛЕКСЕЙ МАНСУРОВ",
+        "scrollY": 3586
+      },
+      "movesWithoutScroll": true
+    },
+    {
+      "reduced": {
+        "mobileY": "760",
+        "founderAnimation": "none"
+      }
+    }
+  ]
+}
