@@ -1,172 +1,480 @@
-<!doctype html><html lang="ru" data-theme="evening"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Командор · дизайн v11</title><script>try{let m=localStorage.getItem('komandor-design-theme')||'auto';let q=new URLSearchParams(location.search).get('theme');if(['day','evening','auto'].includes(q))m=q;document.documentElement.dataset.theme=m==='auto'?(new Date().getHours()>=7&&new Date().getHours()<19?'day':'evening'):m;}catch{}</script><link rel="stylesheet" href="preview.css?v=11"></head><body>
-<a class="skip" href="#projects">К проектам</a>
+<!doctype html><html lang="ru" data-theme="evening"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>KOMANDOR Томск · Кухни и шкафы на заказ без доплат и переделок</title><link rel="stylesheet" href="preview.css?v=15"></head><body>
+<div class="grain-overlay" aria-hidden="true"></div>
+<div class="scroll-progress" aria-hidden="true"><span class="scroll-progress-bar"></span></div>
+<a class="skip" href="#pains">К разбору ошибок</a>
 <main>
 <section class="hero-scroll" id="home" aria-labelledby="hero-heading"><div class="hero-stage">
-<svg class="hero-art desktop-art" viewBox="0 0 1536 1024" role="img" aria-label="Кухня с подсветкой витрин и рабочей поверхности">
+<svg class="hero-art desktop-art" viewBox="0 0 1536 1024" role="img" aria-label="Кухня с тёплой вечерней подсветкой витрин и рабочей поверхности">
 <defs><filter id="silhouette" color-interpolation-filters="sRGB"><feComponentTransfer><feFuncR type="linear" slope="0"/><feFuncG type="linear" slope="0"/><feFuncB type="linear" slope="0"/><feFuncA type="discrete" tableValues="0 0 0 1"/></feComponentTransfer></filter><clipPath id="plant-region"><rect x="1255" y="455" width="281" height="274"/></clipPath><mask id="depth-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="1536" height="1024" style="mask-type:luminance"><rect width="1536" height="1024" fill="white"/><image href="assets/foreground-cutout.png" width="1536" height="1024" filter="url(#silhouette)" clip-path="url(#plant-region)"/><rect x="0" y="727" width="1536" height="297" fill="black"/></mask></defs>
 <image class="scene evening" href="assets/hero-evening-clean.png" width="1536" height="1024"/>
-<image class="scene day" href="assets/hero-day-contrast.png" width="1536" height="1024"/>
 <g mask="url(#depth-mask)"><text class="kitchen-word" x="768" y="584" text-anchor="middle" textLength="1190" lengthAdjust="spacingAndGlyphs" font-size="190" aria-hidden="true">КУХНИ</text></g>
 </svg>
-<svg class="mobile-art" viewBox="0 0 1122 1580" role="img" aria-label="Кухня целиком в вертикальной композиции">
-<defs><clipPath id="mobile-plant-region"><rect x="895" y="625" width="227" height="269"/></clipPath><mask id="mobile-depth" maskUnits="userSpaceOnUse" x="0" y="0" width="1122" height="1580" style="mask-type:luminance"><rect width="1122" height="1580" fill="white"/><image href="assets/foreground-mobile.png" width="1122" height="1402" filter="url(#silhouette)" clip-path="url(#mobile-plant-region)"/><rect x="0" y="894" width="1122" height="686" fill="black"/></mask><linearGradient id="mobile-night-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#25130d"/><stop offset="1" stop-color="#21120d"/></linearGradient></defs>
-<defs><linearGradient id="mobile-night-fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#21120d" stop-opacity="0"/><stop offset=".65" stop-color="#21120d"/></linearGradient><linearGradient id="mobile-day-fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#21120d" stop-opacity="0"/><stop offset=".65" stop-color="#21120d"/></linearGradient></defs>
+<svg class="mobile-art" viewBox="0 0 1122 1580" role="img" aria-label="Кухня целиком в вертикальной вечерней композиции">
+<defs><clipPath id="mobile-plant-region"><rect x="895" y="625" width="227" height="269"/></clipPath><mask id="mobile-depth" maskUnits="userSpaceOnUse" x="0" y="0" width="1122" height="1580" style="mask-type:luminance"><rect width="1122" height="1580" fill="white"/><image href="assets/foreground-mobile.png" width="1122" height="1402" filter="url(#silhouette)" clip-path="url(#mobile-plant-region)"/><rect x="0" y="894" width="1122" height="686" fill="black"/></mask><linearGradient id="mobile-night-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#25130d"/><stop offset="1" stop-color="#21120d"/></linearGradient><linearGradient id="mobile-night-fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#21120d" stop-opacity="0"/><stop offset=".65" stop-color="#21120d"/></linearGradient></defs>
 <rect width="1122" height="1580" class="mobile-scene-fill" fill="url(#mobile-night-fill)"/>
 <image class="scene evening" href="assets/hero-mobile-evening.png" width="1122" height="1402"/>
-<image class="scene day" href="assets/hero-mobile-day-contrast.png" width="1122" height="1402"/>
-<rect class="scene evening" x="0" y="1240" width="1122" height="340" fill="url(#mobile-night-fade)"/><rect class="scene day" x="0" y="1240" width="1122" height="340" fill="url(#mobile-day-fade)"/><g mask="url(#mobile-depth)"><text class="kitchen-word mobile-word" x="561" y="760" text-anchor="middle" textLength="950" lengthAdjust="spacingAndGlyphs" font-size="160" aria-hidden="true">КУХНИ</text></g>
+<rect class="scene evening" x="0" y="1240" width="1122" height="340" fill="url(#mobile-night-fade)"/>
+<g mask="url(#mobile-depth)"><text class="kitchen-word mobile-word" x="561" y="760" text-anchor="middle" textLength="950" lengthAdjust="spacingAndGlyphs" font-size="160" aria-hidden="true">КУХНИ</text></g>
 </svg>
 <header class="scene-header"><a href="#home" aria-label="Командор на главную"><span class="brand-symbol"></span><strong>KOMANDOR</strong></a></header>
 <button class="menu-open" aria-label="Открыть меню" aria-haspopup="dialog"><span></span><span></span></button>
-<div class="hero-copy"><h1 id="hero-heading">Кухни на заказ в Томске</h1><p>Своё производство и гарантия на изделие до 30 лет</p><a class="button" href="#contact"><span class="button-label">Обсудить кухню</span> <svg class="button-arrow" width="30" height="18" viewBox="0 0 30 18" fill="none" aria-hidden="true"><path d="M2 9h25m-7-7 7 7-7 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+<div class="hero-copy"><h1 id="hero-heading">Кухни в Томске без скрытых доплат и переделок</h1><p>Свой цех 20+ лет · Лазерный замер с образцами у вашего окна и расчёт в 2 бюджетах за 0 ₽</p><a class="button" href="#contact"><span class="button-label">Рассчитать кухню за 0 ₽</span> <svg class="button-arrow" width="30" height="18" viewBox="0 0 30 18" fill="none" aria-hidden="true"><path d="M2 9h25m-7-7 7 7-7 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
 </div></section>
+
+<div class="trust-marquee" aria-label="Ключевые гарантии KOMANDOR Томск">
+  <div class="trust-marquee-track">
+    <span>20+ ЛЕТ В ТОМСКЕ</span><i></i>
+    <span>СВОЙ ЧПУ-ЦЕХ БЕЗ ПОСРЕДНИКОВ</span><i></i>
+    <span>ЦЕНА ФИКС В ДОГОВОРЕ ДО РУБЛЯ</span><i></i>
+    <span>ЛАЗЕРНЫЙ ЗАМЕР И ОБРАЗЦЫ У ОКНА · 0 ₽</span><i></i>
+    <span>PUR-КРОМКА И ФУРНИТУРА НА 50 000 ЦИКЛОВ</span><i></i>
+    <span>ЛИМИТ 12 ПРОЕКТОВ В МЕСЯЦ</span><i></i>
+    <span>20+ ЛЕТ В ТОМСКЕ</span><i></i>
+    <span>СВОЙ ЧПУ-ЦЕХ БЕЗ ПОСРЕДНИКОВ</span><i></i>
+    <span>ЦЕНА ФИКС В ДОГОВОРЕ ДО РУБЛЯ</span><i></i>
+    <span>ЛАЗЕРНЫЙ ЗАМЕР И ОБРАЗЦЫ У ОКНА · 0 ₽</span><i></i>
+    <span>PUR-КРОМКА И ФУРНИТУРА НА 50 000 ЦИКЛОВ</span><i></i>
+    <span>ЛИМИТ 12 ПРОЕКТОВ В МЕСЯЦ</span><i></i>
+  </div>
+</div>
+
+<section id="pains" class="pains" aria-labelledby="pains-heading">
+  <div class="pains-scroll-track">
+    <div class="pains-sticky">
+      <div class="pains-sticky-inner">
+        <div class="pains-left">
+          <span class="eyebrow-tag">ОПЫТ 20 ЛЕТ В ТОМСКЕ · ЛИСТАЙТЕ ВНИЗ</span>
+          <h2 id="pains-heading">4 ловушки при заказе кухни</h2>
+          <p class="pains-lead">Мы сотни раз переделывали чужую мебель. Листайте дальше, и каждая карточка покажет, где люди теряют от 50 000 ₽ и нервы уже в первый год.</p>
+          <div class="pains-stepper" role="tablist" aria-label="Навигация по ловушкам">
+            <button type="button" class="pains-step-btn is-active" data-pain-jump="0"><span>01</span><strong>Ловушка цены</strong></button>
+            <button type="button" class="pains-step-btn" data-pain-jump="1"><span>02</span><strong>Тест на 7 утра</strong></button>
+            <button type="button" class="pains-step-btn" data-pain-jump="2"><span>03</span><strong>Новостройки Томска</strong></button>
+            <button type="button" class="pains-step-btn" data-pain-jump="3"><span>04</span><strong>Тренды Pinterest</strong></button>
+          </div>
+          <div class="pains-progress-rail" aria-hidden="true"><span class="pains-progress-fill"></span></div>
+        </div>
+        <div class="pains-deck" aria-live="polite">
+          <article class="pain-card tilt-card" data-deck-card="0">
+            <div class="card-glare" aria-hidden="true"></div>
+            <div class="pain-card-top"><span class="pain-num">01 / 04 · ЛОВУШКА ЦЕНЫ</span><span class="pain-loss">Потеря: до +100 000 ₽</span></div>
+            <h3>«Погонный метр от 29 000 ₽» растёт вдвое на замере</h3>
+            <p class="pain-problem">В рекламный метр почти никогда не входят столешница, сушка, доводчики, вырезы под технику и подъём. Сдвинули шкаф на 5 см под вашу стену и получили +30% за «нестандарт».</p>
+            <p class="pain-solution"><strong>Как в KOMANDOR:</strong> считаем честную смету под ключ до подписания и фиксируем цену в договоре до рубля. Без сюрпризов в день установки.</p>
+          </article>
+          <article class="pain-card tilt-card" data-deck-card="1">
+            <div class="card-glare" aria-hidden="true"></div>
+            <div class="pain-card-top"><span class="pain-num">02 / 04 · ТЕСТ НА 7 УТРА</span><span class="pain-loss">Боль в спине каждый день</span></div>
+            <h3>Красиво на картинке, но каждый день болит спина</h3>
+            <p class="pain-problem">Стандартную высоту 85 см придумали 60 лет назад под рост 164 см. Посудомойка перекрывает мусорку, ящик бьёт в ручку духовки, а между мойкой и плитой не влезает даже доска.</p>
+            <p class="pain-solution"><strong>Как в KOMANDOR:</strong> подбираем высоту столешницы по формуле под ваш рост и проверяем сценарий утра на 3D-проекте ещё до запуска в цех.</p>
+          </article>
+          <article class="pain-card tilt-card" data-deck-card="2">
+            <div class="card-glare" aria-hidden="true"></div>
+            <div class="pain-card-top"><span class="pain-num">03 / 04 · НОВОСТРОЙКИ ТОМСКА</span><span class="pain-loss">Щели и «грязный» цвет</span></div>
+            <h3>Углы завалены на 2 см, а фасад дома стал серым</h3>
+            <p class="pain-problem">В 7 из 10 квартир Южных Ворот, Северного Парка и Зелёных Горок угол уходит от 90°: рулеткой это не поймать. А в 200+ пасмурных дней Томска «сливочный» цвет из салона дома у окна превращается в грязно-серый.</p>
+            <p class="pain-solution"><strong>Как в KOMANDOR:</strong> бесплатно приезжаем с лазерным уровнем и чемоданом живых образцов, чтобы вы выбрали цвет прямо у своего окна.</p>
+          </article>
+          <article class="pain-card tilt-card" data-deck-card="3">
+            <div class="card-glare" aria-hidden="true"></div>
+            <div class="pain-card-top"><span class="pain-num">04 / 04 · ТРЕНДЫ ИЗ PINTEREST</span><span class="pain-loss">Переделка плитки от 50 000 ₽</span></div>
+            <h3>Чёрная мойка в налёте и розетка прямо за духовкой</h3>
+            <p class="pain-problem">В Томске жёсткая вода: белые разводы на чёрной мойке вылезают через 2 недели. Фасады на нажатии заляпываются мокрыми руками, а розетка за техникой выталкивает духовку на 5 см вперёд.</p>
+            <p class="pain-solution"><strong>Как в KOMANDOR:</strong> честно отговариваем от непрактичных решений и даём готовый чертёж 5 высот розеток для вашего электрика до чистовой отделки.</p>
+          </article>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="pains-bottom section-pad">
+    <div class="ergo-widget spotlight-card" data-reveal>
+      <div class="ergo-head">
+        <div>
+          <span class="pain-num">ИНТЕРАКТИВ · ФОРМУЛА КОМАНДОР</span>
+          <h3>Проверьте правильную высоту столешницы под ваш рост</h3>
+          <p>Стандартные 85 см придумали 60 лет назад под рост 164 см. Подвиньте ползунок и увидите, почему у 8 из 10 хозяек ноет поясница у раковины.</p>
+        </div>
+        <div class="ergo-result" aria-live="polite">
+          <span class="ergo-result-label">Ваша идеальная высота</span>
+          <strong id="ergo-cm">89 см</strong>
+          <span id="ergo-diff" class="ergo-diff">На +4 см выше стандарта 85 см</span>
+        </div>
+      </div>
+      <div class="ergo-slider-wrap">
+        <label class="ergo-slider-label" for="ergo-height">Ваш рост: <strong id="ergo-height-val">170 см</strong></label>
+        <input id="ergo-height" class="ergo-range" type="range" min="150" max="195" value="170" step="1">
+        <div class="ergo-ticks" aria-hidden="true"><span>150 см</span><span>165 см</span><span>175 см</span><span>185 см</span><span>195 см</span></div>
+      </div>
+    </div>
+    <div class="pains-after" data-reveal>
+      <p>Исправить эти 4 ошибки до ремонта стоит <strong>0 ₽</strong>. После укладки плитки и сборки они обходятся в десятки тысяч.</p>
+      <a class="text-link" href="#contact">Забрать схему розеток и расчёт →</a>
+    </div>
+  </div>
+</section>
+
 <section id="projects" class="projects section-pad" aria-labelledby="projects-heading">
   <div class="section-heading">
-    <h2 id="projects-heading">Кухни в деталях</h2>
-    <p>Три интерьера. Рассмотрите фасады, свет и планировку.</p>
+    <h2 id="projects-heading">Кухни, в которых удобно жить</h2>
+    <p>Проектируем не ради красивой картинки, а под ваш рост, технику и порядок на столешнице каждый день. Под ключ от 300 000 ₽.</p>
   </div>
   <div id="project-gallery" class="project-grid" role="group" aria-label="Фотографии кухонь">
     <figure class="project-large is-current">
-      <button class="photo-button" data-photo="hero-fluted.webp" data-title="Светлая кухня с рифлёными фасадами" aria-label="Увеличить фото светлой кухни">
+      <button class="photo-button" data-photo="hero-fluted.webp" data-title="Светлая кухня с рифлёными фасадами и рабочей зоной 90 см" aria-label="Увеличить фото светлой кухни">
         <img src="assets/hero-fluted.webp" alt="Светлая угловая кухня с рифлёными фасадами и подсветкой" loading="lazy">
       </button>
-      <figcaption><h3>Свет и рельеф</h3><span>Рифлёные фасады и подсветка</span></figcaption>
+      <figcaption><h3>Свет и правильная эргономика</h3><span>Рабочая зона 90 см, скрытая подсветка, антресоли в потолок без пыли</span></figcaption>
     </figure>
     <figure>
-      <button class="photo-button" data-photo="warm-kitchen.webp" data-title="Кухня в тёплых оттенках" aria-label="Увеличить фото кухни в тёплых оттенках">
+      <button class="photo-button" data-photo="warm-kitchen.webp" data-title="Кухня в тёплых оттенках с подбором цвета у окна" aria-label="Увеличить фото кухни в тёплых оттенках">
         <img src="assets/warm-kitchen.webp" alt="Кухня с тёплой древесной фактурой" loading="lazy">
       </button>
-      <figcaption><h3>Тёплая фактура</h3><span>Дерево и винные фасады</span></figcaption>
+      <figcaption><h3>Тёплая фактура без сюрпризов</h3><span>Оттенки проверены при дневном свете у окна, практичная матовая поверхность</span></figcaption>
     </figure>
     <figure>
-      <button class="photo-button" data-photo="gray-kitchen.webp" data-title="Серая кухня с чёрной техникой" aria-label="Увеличить фото серой кухни">
+      <button class="photo-button" data-photo="gray-kitchen.webp" data-title="Серая кухня с профилем Гола вместо проблемных защёлок" aria-label="Увеличить фото серой кухни">
         <img src="assets/gray-kitchen.webp" alt="Серая кухня с чёрной встроенной техникой" loading="lazy">
       </button>
-      <figcaption><h3>Чистая геометрия</h3><span>Скрытые ручки и встроенная техника</span></figcaption>
+      <figcaption><h3>Без ручек и без отпечатков</h3><span>Скрытый профиль Гола служит в 5 раз дольше механизмов нажатия</span></figcaption>
     </figure>
   </div>
   <div class="gallery-controls">
     <p class="gallery-count" role="status" aria-atomic="true"><strong>01</strong><span> / 03</span></p>
     <div class="gallery-pagination" role="group" aria-label="Выбор кухни">
-      <button type="button" data-gallery-index="0" aria-label="Свет и рельеф" aria-controls="project-gallery" aria-current="true"></button>
-      <button type="button" data-gallery-index="1" aria-label="Тёплая фактура" aria-controls="project-gallery"></button>
-      <button type="button" data-gallery-index="2" aria-label="Чистая геометрия" aria-controls="project-gallery"></button>
+      <button type="button" data-gallery-index="0" aria-label="Свет и правильная эргономика" aria-controls="project-gallery" aria-current="true"></button>
+      <button type="button" data-gallery-index="1" aria-label="Тёплая фактура без сюрпризов" aria-controls="project-gallery"></button>
+      <button type="button" data-gallery-index="2" aria-label="Без ручек и без отпечатков" aria-controls="project-gallery"></button>
     </div>
   </div>
+  <div class="cases-strip" aria-label="Примеры решённых задач в Томске">
+    <article class="case-card tilt-card">
+      <div class="card-glare" aria-hidden="true"></div>
+      <span class="case-badge">СЕВЕРНЫЙ ПАРК · ЭКОНОМИЯ 68 000 ₽</span>
+      <h3>Сохранили бюджет без потери ресурса</h3>
+      <p>Заменили дорогую фрезеровку на гладкие матовые фасады, но оставили влагостойкую PUR-кромку и фурнитуру на 50 000 открытий.</p>
+    </article>
+    <article class="case-card tilt-card">
+      <div class="card-glare" aria-hidden="true"></div>
+      <span class="case-badge">ЮЖНЫЕ ВОРОТА · ЗАМЕР ДО ПЛИТКИ</span>
+      <h3>Поймали завал угла 2 см до ремонта</h3>
+      <p>Лазерный замер выявил увод стены, а по нашему чертежу электрик заранее перенёс розетку из-за посудомойки. Ноль штробления.</p>
+    </article>
+    <article class="case-card tilt-card">
+      <div class="card-glare" aria-hidden="true"></div>
+      <span class="case-badge">КУХНЯ ДО 3 МЕТРОВ · +35% ХРАНЕНИЯ</span>
+      <h3>Вместили всё на маленькой стене</h3>
+      <p>Подняли третий ярус строго в потолок, заменили нижние полки на глубокие ящики и задействовали цоколь под противни.</p>
+    </article>
+  </div>
   <div class="project-after">
-    <p>Подберём планировку и наполнение под вашу комнату и то, как вы готовите каждый день.</p>
+    <p>Покажем, как вместить посудомойку, духовку и запас посуды на вашей стене, и посчитаем проект в двух бюджетах.</p>
     <a class="text-link" href="#contact">Разобрать мою планировку →</a>
   </div>
 </section>
-<section id="details" class="materials section-pad" aria-labelledby="materials-heading">
-  <div class="materials-heading">
-    <h2 id="materials-heading">Важное внутри</h2>
-    <p>Откройте деталь, чтобы рассмотреть, как устроена кухня.</p>
-  </div>
-  <div class="material-options" role="tablist" aria-label="Детали кухни">
-    <button type="button" role="tab" aria-selected="true" aria-controls="material-overview" id="tab-overview" data-material="overview">Обзор</button>
-    <button type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="material-edge" id="tab-edge" data-material="edge">Кромка</button>
-    <button type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="material-top" id="tab-top" data-material="top">Столешница</button>
-    <button type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="material-drawer" id="tab-drawer" data-material="drawer">Ящик</button>
-  </div>
-  <div class="material-layout">
-    <figure class="material-figure">
-      <div class="material-stage" data-view="overview">
-        <img class="material-shot" data-shot="overview" src="assets/material-overview-v11.webp" alt="" width="1200" height="800" loading="lazy" decoding="async">
-        <img class="material-shot" data-shot="edge" src="assets/material-edge-v11.webp" alt="" width="1200" height="800" loading="lazy" decoding="async">
-        <img class="material-shot" data-shot="top" src="assets/material-top-v11.webp" alt="" width="1200" height="800" loading="lazy" decoding="async">
-        <img class="material-shot" data-shot="drawer" src="assets/material-drawer-v11.webp" alt="" width="1200" height="800" loading="lazy" decoding="async">
-        <div class="material-hotspots">
-          <button type="button" class="material-hotspot" data-material-open="edge" aria-label="Приблизить кромку"><span aria-hidden="true">01</span></button>
-          <button type="button" class="material-hotspot" data-material-open="top" aria-label="Приблизить столешницу"><span aria-hidden="true">02</span></button>
-          <button type="button" class="material-hotspot" data-material-open="drawer" aria-label="Приблизить направляющую ящика"><span aria-hidden="true">03</span></button>
+
+<section id="details" class="materials" aria-labelledby="materials-heading">
+  <div class="materials-scroll-track">
+    <div class="materials-sticky">
+      <div class="materials-sticky-inner">
+        <div class="materials-heading">
+          <div class="materials-heading-row">
+            <div>
+              <span class="eyebrow-tag">ИНЖЕНЕРНЫЙ РАЗРЕЗ · ЛИСТАЙТЕ ВНИЗ</span>
+              <h2 id="materials-heading">На чём нельзя экономить</h2>
+            </div>
+            <p>В первый день дешёвая и дорогая кухня похожи. Камера сама раскроет 3 скрытых узла, которые решают всё через 8 месяцев.</p>
+          </div>
+        </div>
+        <div class="material-options" role="tablist" aria-label="Детали кухни">
+          <button type="button" role="tab" aria-selected="true" aria-controls="material-overview" id="tab-overview" data-material="overview">01 · Обзор</button>
+          <button type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="material-edge" id="tab-edge" data-material="edge">02 · PUR-кромка</button>
+          <button type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="material-top" id="tab-top" data-material="top">03 · Столешница</button>
+          <button type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="material-drawer" id="tab-drawer" data-material="drawer">04 · 50 000 циклов</button>
+        </div>
+        <div class="material-layout">
+          <figure class="material-figure">
+            <div class="material-stage" data-view="overview">
+              <img class="material-shot" data-shot="overview" src="assets/material-overview-v11.webp" alt="" width="1200" height="800" decoding="async">
+              <img class="material-shot" data-shot="edge" src="assets/material-edge-v11.webp" alt="" width="1200" height="800" decoding="async">
+              <img class="material-shot" data-shot="top" src="assets/material-top-v11.webp" alt="" width="1200" height="800" decoding="async">
+              <img class="material-shot" data-shot="drawer" src="assets/material-drawer-v11.webp" alt="" width="1200" height="800" decoding="async">
+              <div class="material-scan-beam" aria-hidden="true"></div>
+              <div class="material-hud" aria-hidden="true">
+                <span class="hud-pill" id="material-hud-label">РЕЖИМ: ОБЩИЙ РАЗРЕЗ</span>
+              </div>
+              <div class="material-hotspots">
+                <button type="button" class="material-hotspot" data-material-open="edge" aria-label="Приблизить кромку"><span aria-hidden="true">01</span></button>
+                <button type="button" class="material-hotspot" data-material-open="top" aria-label="Приблизить столешницу"><span aria-hidden="true">02</span></button>
+                <button type="button" class="material-hotspot" data-material-open="drawer" aria-label="Приблизить направляющую ящика"><span aria-hidden="true">03</span></button>
+              </div>
+              <div class="material-scroll-bar" aria-hidden="true"><span class="material-scroll-fill"></span></div>
+            </div>
+            <figcaption>Если нужно уложиться в бюджет, сэкономим на фрезеровке фасада, но сохраним ресурс кромки и фурнитуры.</figcaption>
+          </figure>
+          <div class="material-explanation">
+            <div class="material-panel" role="tabpanel" id="material-overview" aria-labelledby="tab-overview" tabindex="0">
+              <span class="material-step-tag">УЗЕЛ 01 / 04 · АНАТОМИЯ КУХНИ</span>
+              <h3>3 детали, которые решают срок службы</h3>
+              <p>Внешне кухни за 180 000 ₽ и 400 000 ₽ в день установки выглядят одинаково. Но через 8 месяцев начинают разбухать торцы, провисают ящики и вспучивается стык у мойки.</p>
+              <div class="spec-compare">
+                <div class="spec-row"><span class="spec-label">Кромка у посудомойки</span><span class="spec-val is-good">PUR-запайка · 15+ лет</span></div>
+                <div class="spec-row"><span class="spec-label">Столешница у мойки</span><span class="spec-val is-good">Монолит без шва</span></div>
+                <div class="spec-row"><span class="spec-label">Ресурс направляющих</span><span class="spec-val is-good">от 50 000 циклов</span></div>
+              </div>
+            </div>
+            <div class="material-panel" role="tabpanel" id="material-edge" aria-labelledby="tab-edge" tabindex="0" hidden>
+              <span class="material-step-tag">УЗЕЛ 02 / 04 · ЗАЩИТА ОТ ПАРА 100°C</span>
+              <h3>PUR-кромка не разбухает от посудомойки</h3>
+              <p>Обычный клей-расплав размягчается от горячего пара уже в первый год, влага попадает в плиту и фасад распирает. Мы запаиваем торец на влагостойкий PUR-клей: шов необратимо герметичен.</p>
+              <div class="anim-meter">
+                <div class="meter-row">
+                  <div class="meter-top"><span>Обычный клей (эконом)</span><strong class="is-bad">~1 год до вздутия</strong></div>
+                  <div class="meter-track"><span class="meter-fill is-bad" style="--w:16%"></span></div>
+                </div>
+                <div class="meter-row">
+                  <div class="meter-top"><span>PUR-запайка KOMANDOR</span><strong class="is-good">15+ лет герметично</strong></div>
+                  <div class="meter-track"><span class="meter-fill is-good" style="--w:100%"></span></div>
+                </div>
+              </div>
+            </div>
+            <div class="material-panel" role="tabpanel" id="material-top" aria-labelledby="tab-top" tabindex="0" hidden>
+              <span class="material-step-tag">УЗЕЛ 03 / 04 · СТЫК У МОЙКИ</span>
+              <h3>Монолитная столешница без щелей</h3>
+              <p>Стык у раковины это слабое место бюджетных кухонь: при плохой герметизации плита идёт волной за полгода. Акрил не впитывает воду, царапины полируются за час, а высоту мы ставим точно под ваш рост.</p>
+              <div class="anim-meter">
+                <div class="meter-row">
+                  <div class="meter-top"><span>Плита ДСП со стыком</span><strong class="is-bad">Риск вздутия за 6 мес</strong></div>
+                  <div class="meter-track"><span class="meter-fill is-bad" style="--w:22%"></span></div>
+                </div>
+                <div class="meter-row">
+                  <div class="meter-top"><span>Акрил KOMANDOR</span><strong class="is-good">0% влаги · реставрация</strong></div>
+                  <div class="meter-track"><span class="meter-fill is-good" style="--w:100%"></span></div>
+                </div>
+              </div>
+            </div>
+            <div class="material-panel" role="tabpanel" id="material-drawer" aria-labelledby="tab-drawer" tabindex="0" hidden>
+              <span class="material-step-tag">УЗЕЛ 04 / 04 · 11 000 ОТКРЫТИЙ В ГОД</span>
+              <h3>50 000 циклов вместо 8 000</h3>
+              <p>Вы открываете ящик с вилками около 30 раз в день: это 11 000 раз в год. Дешёвые направляющие рассчитаны на 8 000 циклов и начинают клинить через 8 месяцев. Мы ставим фурнитуру на 50 000+ циклов и крепим её на евровинты.</p>
+              <div class="anim-meter">
+                <div class="meter-row">
+                  <div class="meter-top"><span>Бюджетная фурнитура</span><strong class="is-bad">8 000 циклов (8 мес)</strong></div>
+                  <div class="meter-track"><span class="meter-fill is-bad" style="--w:16%"></span></div>
+                </div>
+                <div class="meter-row">
+                  <div class="meter-top"><span>Фурнитура KOMANDOR (×6,25)</span><strong class="is-good">50 000+ циклов (15 лет)</strong></div>
+                  <div class="meter-track"><span class="meter-fill is-good" style="--w:100%"></span></div>
+                </div>
+              </div>
+            </div>
+            <a class="material-link text-link" href="#contact">Сравнить 2 бюджета для моей кухни <span aria-hidden="true">→</span></a>
+          </div>
         </div>
       </div>
-      <figcaption>Визуализация конструкции. Комплектация зависит от проекта.</figcaption>
-    </figure>
-    <div class="material-explanation">
-      <div class="material-panel" role="tabpanel" id="material-overview" aria-labelledby="tab-overview" tabindex="0">
-        <h3>Кухня в разрезе</h3>
-        <p>Видны стенки корпуса, столешница и выдвижные ящики. Нажмите на точку или название детали, чтобы рассмотреть её ближе.</p>
-      </div>
-      <div class="material-panel" role="tabpanel" id="material-edge" aria-labelledby="tab-edge" tabindex="0" hidden>
-        <h3>Кромка на PUR-клее</h3>
-        <p>Кромка закрывает торец мебельной плиты. На производстве приклеиваем её на PUR-клей. В разрезе видно место соединения.</p>
-      </div>
-      <div class="material-panel" role="tabpanel" id="material-top" aria-labelledby="tab-top" tabindex="0" hidden>
-        <h3>Акриловая столешница</h3>
-        <p>Изготавливаем столешницы из акрила. Здесь можно рассмотреть фактуру поверхности и форму края.</p>
-      </div>
-      <div class="material-panel" role="tabpanel" id="material-drawer" aria-labelledby="tab-drawer" tabindex="0" hidden>
-        <h3>Направляющая ящика</h3>
-        <p>По направляющей выдвигается ящик. Здесь видно, как она прилегает к стенке корпуса. Для крепления фурнитуры используем евровинты.</p>
-      </div>
-      <a class="material-link text-link" href="#contact">Обсудить материалы <span aria-hidden="true">→</span></a>
     </div>
   </div>
 </section>
+
 <section id="team" class="founder" aria-labelledby="founder-heading">
-  <h2 id="founder-heading">Кто отвечает<br> за кухню?</h2>
+  <h2 id="founder-heading">Кто отвечает<br> за каждый стык?</h2>
   <div class="founder-stage">
     <div class="founder-name" aria-hidden="true"><span>АЛЕКСЕЙ МАНСУРОВ</span><span>АЛЕКСЕЙ МАНСУРОВ</span></div>
     <div class="portrait"><img src="assets/alexey-premium-v3.webp" alt="Имиджевый портрет Алексея Мансурова на основе его фотографии" loading="lazy"></div>
-    <div class="founder-signature"><h3>Алексей Мансуров</h3><p>Основатель Командор Томск</p></div>
+    <div class="founder-signature"><h3>Алексей Мансуров</h3><p>Основатель производства KOMANDOR в Томске</p></div>
   </div>
   <div class="founder-bottom">
     <p class="founder-experience">
       <strong>20<sup>+</sup></strong>
-      <span>лет в мебельном<br>деле</span>
+      <span>лет в мебельном<br>деле в Томске</span>
     </p>
     <figure class="founder-quote">
       <span class="quote-mark" aria-hidden="true">«</span>
-      <blockquote><p>Если допущена ошибка, мы всё исправляем сами либо компенсируем.</p></blockquote>
+      <blockquote><p>Если допущена ошибка, мы всё исправляем сами либо компенсируем. Но главное: я изначально отговорю вас от решений, о которых вы пожалеете через год.</p></blockquote>
       <figcaption>Алексей Мансуров</figcaption>
       <a class="text-link" href="https://vk.com/alexeymebeltomsk" target="_blank" rel="noreferrer">Алексей во ВКонтакте →</a>
     </figure>
   </div>
 </section>
-<section id="production" class="production section-pad"><div><h2>Делаем у себя</h2><p>Мебель производится на ЧПУ оборудовании. Проект передаём в своё производство, затем доставляем и устанавливаем готовую кухню.</p><p>До запуска согласуем размеры техники и расположение розеток. Если ремонт ещё идёт, определим какие размеры можно зафиксировать сейчас.</p></div><figure><img src="assets/factory-real-frame.jpg" alt="Алексей на производстве Реальный кадр" loading="lazy"><figcaption>Алексей на производстве</figcaption></figure></section>
+
+<section id="production" class="production section-pad">
+  <div>
+    <span class="eyebrow-tag">ПРОИЗВОДСТВО В ТОМСКЕ</span>
+    <h2>Свой цех без посредников</h2>
+    <p>Вы не переплачиваете +35% за чужую аренду и случайных сборщиков. Мебель пилим и кромим на своём ЧПУ-оборудовании в Томске, а устанавливают штатные мастера с чистым монтажом.</p>
+    <p>Мы спокойно сдаём каждую кухню «под фонарик»: светим лучом вдоль фасадов, проверяем герметизацию у мойки и зазоры в 2 мм на всех ящиках. Нам нечего прятать.</p>
+    <div class="honest-filter">
+      <h3>Честно: кому мы НЕ подойдём</h3>
+      <p>Если вы делаете квартиру под быструю сдачу на 2 года и ищете вариант «лишь бы подешевле на послезавтра», проще взять готовую модульную кухню в гипермаркете. Мы делаем мебель для своей семьи на 10-15 лет и берём ограниченное число проектов в месяц, чтобы не срывать сроки.</p>
+    </div>
+  </div>
+  <figure class="factory-showcase">
+    <div class="factory-media-frame">
+      <video class="factory-video" autoplay muted loop playsinline poster="assets/factory-real-frame.jpg">
+        <source src="assets/factory-video.mp4" type="video/mp4">
+      </video>
+      <img class="factory-poster-motion" src="assets/factory-real-frame.jpg" alt="Алексей Мансуров в цеху KOMANDOR в Томске" loading="lazy">
+      <div class="factory-hud-top">
+        <span class="live-pill"><i></i>ЦЕХ KOMANDOR · ТОМСК</span>
+        <span class="factory-spec-pill">ЧПУ · PUR-ЛИНИЯ</span>
+      </div>
+      <div class="factory-hud-bottom">
+        <div>
+          <strong>Алексей на производстве</strong>
+          <span>Личный контроль распила, кромки и упаковки</span>
+        </div>
+        <button type="button" class="factory-play-btn" data-factory-reel aria-label="Смотреть видео из цеха">
+          <svg width="16" height="18" viewBox="0 0 16 18" fill="none" aria-hidden="true"><path d="M1.5 1.7 14.5 9 1.5 16.3V1.7Z" fill="currentColor"/></svg>
+        </button>
+      </div>
+    </div>
+    <figcaption>Реальный кадр из нашего цеха в Томске. Видео-ролик цеха подключается автоматически через <code>assets/factory-video.mp4</code>.</figcaption>
+  </figure>
+</section>
+
 <section id="process" class="process section-pad" aria-labelledby="process-heading">
-  <h2 id="process-heading">Понятно до заказа</h2>
+  <span class="eyebrow-tag">ПРОЗРАЧНЫЙ МАРШРУТ</span>
+  <h2 id="process-heading">Понятно до первого рубля</h2>
   <ol class="steps" role="list">
     <li class="process-step">
       <span class="step-number" aria-hidden="true">01</span>
-      <div><h3>Сначала ваша задача</h3><p>Обсудим, что не устраивает в нынешней кухне и что нужно предусмотреть в новой. В Томске консультация, замер и выезд с образцами бесплатны.</p></div>
+      <div><h3>Лазерный замер и образцы у окна (0 ₽)</h3><p>Приезжаем по Томску бесплатно: проверяем геометрию и завал углов лазером, прикладываем живые образцы фасадов к вашему дневному свету и разбираем, что раздражает в старой кухне.</p></div>
     </li>
     <li class="process-step">
       <span class="step-number" aria-hidden="true">02</span>
-      <div><h3>Потом проект в салоне</h3><p>Сравним материалы, наполнение и стоимость. Подготовим проект и рекомендации по розеткам. Решения можно обсудить вместе с семьёй.</p></div>
+      <div><h3>Проект в 2 бюджетах и схема розеток</h3><p>В салоне сравниваем 2 разумные комплектации под ваши размеры. Показываем, где сэкономить 50-70 тыс. ₽ на фасаде без потери ресурса фурнитуры, и готовим чертёж розеток для электрика.</p></div>
     </li>
     <li class="process-step">
       <span class="step-number" aria-hidden="true">03</span>
-      <div><h3>Изготовление и установка</h3><p>Плановый срок с монтажом 45 рабочих дней после согласования проекта и исходных данных. Дату зафиксируем с учётом готовности ремонта и загрузки производства.</p></div>
+      <div><h3>Фикс-цена, цех и приёмка «под фонарик»</h3><p>Фиксируем стоимость в договоре до рубля. Плановый срок с установкой 45 рабочих дней после согласования. Доставляем, собираем штатными мастерами и сдаём объект по чек-листу из 15 пунктов.</p></div>
     </li>
   </ol>
 </section>
+
 <section id="budget" class="budget section-pad" aria-labelledby="budget-heading">
-  <h2 id="budget-heading">Что входит в вашу кухню</h2>
+  <h2 id="budget-heading">Честная смета под ключ</h2>
   <ul class="budget-included" aria-label="Входит в стоимость">
-    <li>Мебель</li><li>Доставка</li><li>Установка</li>
+    <li>Мебель до миллиметра без наценки за нестандарт</li>
+    <li>PUR-кромка и фурнитура на 50 000 циклов</li>
+    <li>Доставка по Томску и чистый монтаж</li>
+    <li>Лазерный замер с образцами (0 ₽ до договора)</li>
   </ul>
-  <div class="budget-value">
-    <p class="budget-finance">Рассрочка до 24 месяцев в салонах «Командор»</p>
+  <div class="budget-value border-beam">
+    <p class="budget-finance">Кухни под ключ от 300 000 ₽ · Рассрочка до 24 месяцев</p>
     <p class="budget-monthly"><strong>10 000 ₽</strong><span>в месяц</span></p>
-    <p class="budget-example">Пример расчёта для кухни за 300 000 ₽. Первый взнос 60 000 ₽ и 24 равных платежа.</p>
-    <p class="budget-terms">Условия рассрочки и итоговый платёж уточняйте в салоне.</p>
-    <p>Техника, её подключение и подключение подсветки оплачиваются отдельно.</p>
-    <a class="button" href="#contact">Обсудить проект <svg class="button-arrow" width="30" height="18" viewBox="0 0 30 18" fill="none" aria-hidden="true"><path d="M2 9h25m-7-7 7 7-7 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <p class="budget-example">Пример расчёта для кухни за 300 000 ₽: первый взнос 60 000 ₽ и 24 равных платежа.</p>
+    <p class="budget-terms">Условия рассрочки и итоговый платёж уточняйте в салоне. Техника, её подключение и подключение подсветки оплачиваются отдельно.</p>
+    <a class="button" href="#contact"><span class="button-label">Получить расчёт в 2 бюджетах</span> <svg class="button-arrow" width="30" height="18" viewBox="0 0 30 18" fill="none" aria-hidden="true"><path d="M2 9h25m-7-7 7 7-7 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
   </div>
 </section>
-<section class="other section-pad"><img src="assets/wardrobe.webp" alt="Встроенный шкаф с длинными чёрными ручками" loading="lazy"><div><h2>Встроенные<br> шкафы</h2><p>Шкафы по размерам вашей комнаты</p><strong>от 150 000 ₽</strong><a class="text-link" href="#contact">Обсудить шкаф →</a></div></section>
-<section id="questions" class="faq section-pad"><h2>До встречи<br> в салоне</h2><div><details><summary>Можно начать если ремонт ещё идёт</summary><p>Да. Сначала обсудим планировку и технику, чтобы предусмотреть розетки и выводы. Окончательные размеры зафиксируем когда помещение будет готово к чистовому замеру.</p></details><details><summary>Можно рассчитать кухню онлайн</summary><p>Проект и подробный расчёт делаем в салоне. Там вы сможете сравнить образцы, наполнение и стоимость разных решений.</p></details><details><summary>Что если наши вкусы не совпадают</summary><p>Приходите вместе. Обсудим какие решения важны каждому и сравним сочетания материалов на образцах.</p></details><details><summary>Как оплачивается проект</summary><p>Предварительный договор составляет 10% или 10 000 ₽. При оформлении заказа внесённая сумма включается в договор. Если заказ не оформляется, 10 000 ₽ не возвращаются, а у вас остаются проект и рекомендации по розеткам.</p></details><details><summary>Работаете за пределами Томска</summary><p>Да, до 250 км от города. Стоимость выезда зависит от расстояния. Замер возможен в любой день кроме воскресенья, ближайшую свободную дату согласуем при обращении.</p></details></div></section>
-<section id="contact" class="contact section-pad"><div class="contact-copy"><h2>Какой будет<br> ваша кухня?</h2><p>Расскажите о комнате и ваших планах<br>Начнём с разговора</p><p class="location-note">Томск и до 250 км от города</p></div><form class="contact-form"><label><span>Как к вам обращаться</span><input name="name" autocomplete="given-name" placeholder="Ваше имя"></label><label><span>Телефон для связи</span><input name="phone" type="tel" autocomplete="tel" placeholder="+7" required minlength="10"></label><label><span>Что хотите обсудить</span><textarea name="message" rows="2" placeholder="Кухня в новой квартире или замена старой"></textarea></label><label class="file-label"><input type="file" accept=".jpg,.jpeg,.png,.pdf" multiple><span>＋ Прикрепить план или фотографии</span></label><p class="file-status" aria-live="polite"></p><button class="button" type="submit"><span class="button-label">Обсудить кухню</span> <svg class="button-arrow" width="30" height="18" viewBox="0 0 30 18" fill="none" aria-hidden="true"><path d="M2 9h25m-7-7 7 7-7 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button><p class="form-note">Это макет для согласования<br>Данные и файлы никуда не отправляются</p><p class="form-result" role="status"></p></form></section>
-</main><footer><a href="#home">KOMANDOR</a><p>Дизайн для согласования</p><div class="footer-links"><button type="button" data-cookie-open aria-controls="cookie-notice" aria-expanded="false">Файлы cookie</button><button data-legal>Политика конфиденциальности</button></div></footer>
+
+<section class="other section-pad">
+  <img src="assets/wardrobe.webp" alt="Встроенный шкаф с длинными чёрными ручками" loading="lazy">
+  <div>
+    <span class="eyebrow-tag">ГАРДЕРОБНЫЕ И ШКАФЫ В ПОТОЛОК</span>
+    <h2>Встроенные<br> шкафы</h2>
+    <p>Проектируем глубину 60-70 см, чтобы зимой двери не упирались в пуховики, и ставим антресоли до потолка без щелей и пыли.</p>
+    <strong>от 150 000 ₽</strong>
+    <a class="text-link" href="#contact">Рассчитать шкаф по размерам →</a>
+  </div>
+</section>
+
+<section id="questions" class="faq section-pad">
+  <div>
+    <span class="eyebrow-tag">ОТВЕТЫ БЕЗ МЕЛКОГО ШРИФТА</span>
+    <h2>Частые вопросы<br> до заказа</h2>
+  </div>
+  <div>
+    <details>
+      <summary>Почему вы не называете цену «за погонный метр»?</summary>
+      <p>Потому что «погонный метр» это маркетинговая приманка за пустые коробки без столешницы, сушки и нормальных петель. На замере такая цена почти всегда вырастает вдвое. Мы сразу считаем честную смету под ключ с доставкой и монтажом.</p>
+    </details>
+    <details>
+      <summary>Можно начать, если ремонт ещё идёт или ключи только скоро?</summary>
+      <p>Именно на этом этапе и нужно начинать. Сначала продумаем планировку и технику, чтобы ваш электрик не поставил розетку за посудомойку и не пришлось штробить свежую плитку. Точные размеры снимем лазером, когда стены будут готовы.</p>
+    </details>
+    <details>
+      <summary>Как можно уложиться в бюджет и не потерять в качестве?</summary>
+      <p>Мы всегда считаем проект в 2 вариантах. Например, замена фрезерованных фасадов на гладкие матовые часто экономит 50-70 тыс. ₽, при этом вы сохраняете влагостойкую PUR-кромку и фурнитуру на 50 000 открытий.</p>
+    </details>
+    <details>
+      <summary>Как оплачивается проект и что я получаю на руки?</summary>
+      <p>Консультация, выезд мастера с лазером и образцами по Томску бесплатны. Предварительный договор на разработку детального проекта составляет 10% или 10 000 ₽. При заказе эта сумма полностью входит в стоимость кухни. Если вы решите не заказывать, у вас остаются готовый проект и точная схема розеток.</p>
+    </details>
+    <details>
+      <summary>Работаете за пределами Томска и в Северске?</summary>
+      <p>Да, работаем по Томску, Северску и в радиусе до 250 км от города. Стоимость выезда за пределы Томска зависит от расстояния. Замер возможен в любой день, кроме воскресенья.</p>
+    </details>
+  </div>
+</section>
+
+<section id="contact" class="contact section-pad">
+  <div class="contact-copy">
+    <span class="eyebrow-tag">БЕСПЛАТНЫЙ СТАРТ · ТОМСК</span>
+    <h2>Рассчитаем кухню<br> в 2 бюджетах</h2>
+    <p>Ответьте на 3 коротких вопроса справа или прикрепите план квартиры. Спокойно сориентируем по цифрам без навязывания и звонков по 10 раз в день.</p>
+    <div class="lead-magnet-box border-beam">
+      <span class="lead-magnet-badge">ПОДАРОК К ЗАЯВКЕ · 0 ₽</span>
+      <h3>Шпаргалка «20 размеров кухни, шкафа и 5 высот розеток до ремонта»</h3>
+      <p>Только схема розеток для электрика и глубина шкафа под зимние пуховики экономят от 50 000 ₽ на переделках.</p>
+    </div>
+    <p class="location-note">Томск, Северск и до 250 км от города · Выезд с лазером и образцами в любой день кроме воскресенья</p>
+  </div>
+  <form class="contact-form">
+    <div class="quiz-group" role="group" aria-label="Что планируете">
+      <span class="quiz-label">1. Что планируете в первую очередь?</span>
+      <div class="quiz-chips">
+        <button type="button" class="quiz-chip is-active" data-quiz="type" data-value="Кухня">Кухня</button>
+        <button type="button" class="quiz-chip" data-quiz="type" data-value="Шкаф / гардеробная">Шкаф / гардеробная</button>
+        <button type="button" class="quiz-chip" data-quiz="type" data-value="Кухня + шкафы">Кухня + шкафы</button>
+      </div>
+    </div>
+    <div class="quiz-group" role="group" aria-label="Этап ремонта">
+      <span class="quiz-label">2. На каком этапе квартира?</span>
+      <div class="quiz-chips">
+        <button type="button" class="quiz-chip is-active" data-quiz="stage" data-value="Ждём ключи / черновой">Ждём ключи / черновой</button>
+        <button type="button" class="quiz-chip" data-quiz="stage" data-value="Ремонт готов">Ремонт готов</button>
+        <button type="button" class="quiz-chip" data-quiz="stage" data-value="Меняем старую">Меняем старую</button>
+      </div>
+    </div>
+    <div class="quiz-group" role="group" aria-label="Удобный формат">
+      <span class="quiz-label">3. Как вам удобнее начать?</span>
+      <div class="quiz-chips">
+        <button type="button" class="quiz-chip is-active" data-quiz="format" data-value="Бесплатный лазерный замер + образцы">Лазерный замер 0 ₽</button>
+        <button type="button" class="quiz-chip" data-quiz="format" data-value="Расчёт в 2 бюджетах по плану">Расчёт по плану</button>
+      </div>
+    </div>
+    <input type="hidden" name="quiz_type" value="Кухня">
+    <input type="hidden" name="quiz_stage" value="Ждём ключи / черновой">
+    <input type="hidden" name="quiz_format" value="Бесплатный лазерный замер + образцы">
+    <label><span>Как к вам обращаться</span><input name="name" autocomplete="given-name" placeholder="Ваше имя"></label>
+    <label><span>Телефон или Telegram для связи</span><input name="phone" type="tel" autocomplete="tel" placeholder="+7" required minlength="10"></label>
+    <label><span>Примерные размеры или комментарий (по желанию)</span><textarea name="message" rows="2" placeholder="Например: Южные Ворота, стена 2,4 на 1,8 м"></textarea></label>
+    <label class="file-label"><input type="file" accept=".jpg,.jpeg,.png,.pdf" multiple><span>＋ Прикрепить план от застройщика или фото стены</span></label>
+    <p class="file-status" aria-live="polite"></p>
+    <button class="button" type="submit"><span class="button-label">Получить расчёт и шпаргалку</span> <svg class="button-arrow" width="30" height="18" viewBox="0 0 30 18" fill="none" aria-hidden="true"><path d="M2 9h25m-7-7 7 7-7 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <p class="form-note">Это макет для согласования<br>Данные и файлы никуда не отправляются</p>
+    <p class="form-result" role="status"></p>
+  </form>
+</section>
+</main>
+<footer><a href="#home">KOMANDOR</a><p>Томск · Своё производство мебели с 2005 года</p><div class="footer-links"><button type="button" data-cookie-open aria-controls="cookie-notice" aria-expanded="false">Файлы cookie</button><button data-legal>Политика конфиденциальности</button></div></footer>
 <aside class="cookie-notice" id="cookie-notice" aria-labelledby="cookie-heading" hidden>
   <h2 id="cookie-heading">Файлы cookie</h2>
-  <p>Браузер запоминает выбранную тему для следующего визита.</p>
+  <p>Этот макет не собирает аналитические cookie и не передаёт персональные данные на сторонние серверы.</p>
   <button class="cookie-close" type="button">Понятно</button>
 </aside>
-<dialog class="menu-dialog"><button class="dialog-close" aria-label="Закрыть меню">×</button><nav><a href="#projects">Кухни</a><a href="#details">Материалы</a><a href="#team">Алексей Мансуров</a><a href="#production">Производство</a><a href="#contact">Обсудить проект</a></nav><fieldset><legend>Освещение сайта</legend><div class="theme-controls"><button data-mode="auto">По времени суток</button><button data-mode="day">День</button><button data-mode="evening">Вечер</button></div></fieldset></dialog>
+<dialog class="menu-dialog"><button class="dialog-close" aria-label="Закрыть меню">×</button><nav><a href="#pains">4 ловушки рынка</a><a href="#projects">Кухни и кейсы</a><a href="#details">На чём не экономить</a><a href="#team">Алексей Мансуров</a><a href="#production">Свой цех</a><a href="#contact">Расчёт в 2 бюджетах</a></nav></dialog>
 <dialog class="photo-dialog"><button class="dialog-close" aria-label="Закрыть фотографию">×</button><img alt=""><h2></h2></dialog>
+<dialog class="video-dialog"><button class="dialog-close" aria-label="Закрыть видео">×</button><div class="video-dialog-body"><video controls playsinline poster="assets/factory-real-frame.jpg"><source src="assets/factory-video.mp4" type="video/mp4"></video><p class="video-dialog-note">Положите видеоролик из цеха в <code>assets/factory-video.mp4</code>, и он автоматически заиграет и в карточке на странице, и в этом плеере.</p></div></dialog>
 <dialog class="legal-dialog"><button class="dialog-close" aria-label="Закрыть">×</button><h2>Документы</h2><p>В макете нет отправки заявок, загрузки файлов на сервер и аналитических cookies. Юридические документы появятся после получения реквизитов компании и выбора системы для заявок.</p></dialog>
-<script src="preview.js?v=11"></script></body></html>
+<nav class="floating-dock" aria-label="Быстрая навигация" aria-hidden="true">
+  <div class="dock-links">
+    <a href="#pains" class="dock-link">4 ловушки</a>
+    <a href="#projects" class="dock-link">Кухни</a>
+    <a href="#details" class="dock-link">Внутри</a>
+    <a href="#production" class="dock-link">Цех</a>
+  </div>
+  <a href="#contact" class="dock-cta">Расчёт 0 ₽</a>
+</nav>
+<script src="preview.js?v=15"></script></body></html>

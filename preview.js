@@ -1,6 +1,5 @@
 const root=document.documentElement,hero=document.querySelector('.hero-scroll'),stage=document.querySelector('.hero-stage'),art=document.querySelector('.hero-art'),word=document.querySelector('.desktop-art .kitchen-word'),mobileWord=document.querySelector('.mobile-word'),founder=document.querySelector('.founder'),reduced=matchMedia('(prefers-reduced-motion: reduce)');
-let mode=new URLSearchParams(location.search).get('theme');try{mode=mode||localStorage.getItem('komandor-design-theme')||'auto'}catch{mode=mode||'auto'}if(!['auto','day','evening'].includes(mode))mode='auto';
-function setTheme(next=mode){mode=next;let hour=new Date().getHours();root.dataset.theme=mode==='auto'?(hour>=7&&hour<19?'day':'evening'):mode;document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)))}setTheme();document.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',()=>{setTheme(b.dataset.mode);try{localStorage.setItem('komandor-design-theme',mode)}catch{}}));setInterval(()=>{if(mode==='auto')setTheme()},60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTheme()});
+root.dataset.theme='evening';
 let frame=0,current=0,target=0,mobile=false;
 const clamp=v=>Math.max(0,Math.min(1,v));
 function layout(){const r=stage.getBoundingClientRect();mobile=r.width<=760;let height=1536*r.height/r.width;art.setAttribute('viewBox',`0 ${Math.max(0,1024-height)} 1536 ${height}`);word.setAttribute('x','768');word.setAttribute('font-size','190');word.setAttribute('textLength','1190');schedule()}
@@ -106,9 +105,28 @@ const materialStage = document.querySelector('.material-stage');
 const materialTabs = [...document.querySelectorAll('.material-options [role="tab"]')];
 const materialHotspots = document.querySelector('.material-hotspots');
 
+const materialHudLabel = document.querySelector('#material-hud-label');
+const materialHudNames = {
+  overview: 'РЕЖИМ: ОБЩИЙ РАЗРЕЗ',
+  edge: 'МАКРО 01 · PUR-КРОМКА · ПАР 100°C',
+  top: 'МАКРО 02 · МОНОЛИТНАЯ СТОЛЕШНИЦА',
+  drawer: 'МАКРО 03 · 50 000 ЦИКЛОВ · ЕВРОВИНТ',
+};
+let scanTimer = 0;
+
 function selectMaterial(tab) {
-  materialStage.dataset.view = tab.dataset.material;
-  materialHotspots.hidden = tab.dataset.material !== 'overview';
+  const view = tab.dataset.material;
+  const changed = materialStage.dataset.view !== view;
+  materialStage.dataset.view = view;
+  materialHotspots.hidden = view !== 'overview';
+  if (materialHudLabel) materialHudLabel.textContent = materialHudNames[view] || 'РЕЖИМ: РАЗРЕЗ';
+  if (changed && !reduced.matches) {
+    materialStage.classList.remove('is-scanning');
+    void materialStage.offsetWidth;
+    materialStage.classList.add('is-scanning');
+    clearTimeout(scanTimer);
+    scanTimer = setTimeout(() => materialStage.classList.remove('is-scanning'), 920);
+  }
   for (const option of materialTabs) {
     const selected = option === tab;
     option.setAttribute('aria-selected', String(selected));
@@ -143,6 +161,346 @@ materialHotspots.querySelectorAll('button').forEach(hotspot => {
   });
 });
 
-const form=document.querySelector('form');form.querySelector('[type=file]').addEventListener('change',e=>{const files=[...e.target.files];form.querySelector('.file-status').textContent=files.length?files.map(f=>f.name).join(' · '):''});form.addEventListener('submit',e=>{e.preventDefault();form.querySelector('.form-result').textContent='Это демонстрация формы. Заявка не отправлена. Подключение приёма заявок будет следующим этапом.'});
+const form=document.querySelector('form');
+form.querySelectorAll('.quiz-chip').forEach(chip=>{
+  chip.addEventListener('click',()=>{
+    const key=chip.dataset.quiz;
+    form.querySelectorAll(`.quiz-chip[data-quiz="${key}"]`).forEach(b=>b.classList.remove('is-active'));
+    chip.classList.add('is-active');
+    const hidden=form.querySelector(`input[name="quiz_${key}"]`);
+    if(hidden)hidden.value=chip.dataset.value;
+  });
+});
+form.querySelector('[type=file]').addEventListener('change',e=>{const files=[...e.target.files];form.querySelector('.file-status').textContent=files.length?files.map(f=>f.name).join(' · '):''});
+form.addEventListener('submit',e=>{
+  e.preventDefault();
+  const type=form.querySelector('input[name="quiz_type"]')?.value||'Кухня';
+  const stage=form.querySelector('input[name="quiz_stage"]')?.value||'';
+  const format=form.querySelector('input[name="quiz_format"]')?.value||'';
+  form.querySelector('.form-result').textContent=`Выбрано: ${type} (${stage}, ${format}). Это демонстрация формы, данные пока не отправляются на сервер. Подключение приёма заявок и выдачи PDF-шпаргалки в Telegram/CRM будет следующим этапом.`;
+});
 
 const founderVisibility=new IntersectionObserver(([entry])=>{founder.classList.toggle("in-view",entry.isIntersecting)});founderVisibility.observe(founder);
+
+/* --- v13: 21st.dev interactive & scroll polish --- */
+
+// 1. Top Scroll Progress Ribbon + Floating Glass Dock + Active Section
+const progressBar = document.querySelector('.scroll-progress-bar');
+const floatingDock = document.querySelector('.floating-dock');
+const dockLinks = [...document.querySelectorAll('.dock-link')];
+const parallaxImgs = [...document.querySelectorAll('.other > img')];
+
+// 2. Scroll-Scrubbed Word Reveal on Founder Quote
+const quoteP = document.querySelector('.founder-quote blockquote p');
+let quoteWords = [];
+if (quoteP && !reduced.matches) {
+  const words = quoteP.textContent.trim().split(/\s+/);
+  quoteP.innerHTML = words.map(w => `<span class="scroll-word">${w}</span>`).join(' ');
+  quoteWords = [...quoteP.querySelectorAll('.scroll-word')];
+}
+
+function updateScrollPolish() {
+  const docHeight = Math.max(1, document.documentElement.scrollHeight - innerHeight);
+  const scrollPct = clamp(scrollY / docHeight);
+  if (progressBar) progressBar.style.transform = `scaleX(${scrollPct})`;
+
+  if (floatingDock) {
+    const heroBottom = hero.getBoundingClientRect().bottom;
+    const contactTop = document.querySelector('#contact')?.getBoundingClientRect().top ?? 9999;
+    const showDock = heroBottom < innerHeight * 0.45 && contactTop > innerHeight * 0.72;
+    floatingDock.classList.toggle('is-visible', showDock);
+    floatingDock.setAttribute('aria-hidden', String(!showDock));
+  }
+
+  // Active link in dock
+  if (dockLinks.length) {
+    let activeId = '';
+    for (const link of dockLinks) {
+      const sec = document.querySelector(link.getAttribute('href'));
+      if (sec && sec.getBoundingClientRect().top <= innerHeight * 0.45) {
+        activeId = link.getAttribute('href');
+      }
+    }
+    dockLinks.forEach(l => l.classList.toggle('is-active', l.getAttribute('href') === activeId));
+  }
+
+  // Scroll-scrubbed word illumination in founder quote
+  if (quoteWords.length && quoteP) {
+    const qr = quoteP.getBoundingClientRect();
+    const qProgress = clamp((innerHeight * 0.82 - qr.top) / (innerHeight * 0.55));
+    const litCount = Math.round(qProgress * quoteWords.length);
+    quoteWords.forEach((span, i) => span.classList.toggle('is-lit', i < litCount));
+  }
+
+  // Subtle vertical parallax on secondary photos
+  if (!reduced.matches && !mobile) {
+    parallaxImgs.forEach(img => {
+      const r = img.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > innerHeight) return;
+      const p = clamp((innerHeight - r.top) / (innerHeight + r.height)) - 0.5;
+      img.style.transform = `translateY(${(p * -28).toFixed(1)}px)`;
+    });
+  }
+}
+addEventListener('scroll', () => requestAnimationFrame(updateScrollPolish), { passive: true });
+addEventListener('resize', updateScrollPolish);
+updateScrollPolish();
+
+// 3. 21st.dev Spotlight Card cursor tracking
+document.querySelectorAll('.pain-card, .ergo-widget, .honest-filter').forEach(card => {
+  card.addEventListener('pointermove', e => {
+    const r = card.getBoundingClientRect();
+    card.style.setProperty('--mx', `${e.clientX - r.left}px`);
+    card.style.setProperty('--my', `${e.clientY - r.top}px`);
+  });
+});
+
+// 4. Subtle Magnetic Pull on primary CTA buttons (desktop only)
+if (matchMedia('(hover: hover) and (pointer: fine)').matches && !reduced.matches) {
+  document.querySelectorAll('.button').forEach(btn => {
+    btn.addEventListener('pointermove', e => {
+      const r = btn.getBoundingClientRect();
+      const dx = ((e.clientX - r.left) / r.width - 0.5) * 8;
+      const dy = ((e.clientY - r.top) / r.height - 0.5) * 6;
+      btn.style.transform = `translate(${dx.toFixed(1)}px, ${dy.toFixed(1)}px)`;
+    });
+    btn.addEventListener('pointerleave', () => { btn.style.transform = ''; });
+  });
+}
+
+// 5. Staggered Blur-Fade Scroll Reveals (excluding sticky deck cards which have their own 3D stack engine)
+const revealTargets = [
+  ...document.querySelectorAll('.ergo-widget, .pains-after, .project-grid figure, .honest-filter, .budget-included li, .budget-value, .faq details, .lead-magnet-box, .contact-form')
+];
+if (!reduced.matches && 'IntersectionObserver' in window) {
+  revealTargets.forEach((el, idx) => {
+    el.classList.add('reveal-item');
+    const siblingDelay = (idx % 4) * 75;
+    el.style.setProperty('--reveal-delay', `${siblingDelay}ms`);
+  });
+  const revealObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-revealed');
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  revealTargets.forEach(el => revealObserver.observe(el));
+}
+
+// 8. Pinned Sticky 3D Card Stack (#pains) + Scroll-Scrubbed Cutaway (#details)
+const painsTrack = document.querySelector('.pains-scroll-track');
+const deckCards = [...document.querySelectorAll('[data-deck-card]')];
+const painStepBtns = [...document.querySelectorAll('[data-pain-jump]')];
+const painsProgressFill = document.querySelector('.pains-progress-fill');
+
+const materialsTrack = document.querySelector('.materials-scroll-track');
+const materialScrollFill = document.querySelector('.material-scroll-fill');
+const materialOrder = ['overview', 'edge', 'top', 'drawer'];
+
+let painsTarget = 0, painsCurrent = 0, stickyRaf = 0;
+let lastMaterialIdx = 0;
+
+function updateStickyScenes() {
+  stickyRaf = 0;
+
+  // --- Scene A: Pinned 3D Stacked Card Deck (#pains) ---
+  if (painsTrack && deckCards.length && !reduced.matches) {
+    const r = painsTrack.getBoundingClientRect();
+    const travel = Math.max(1, painsTrack.offsetHeight - innerHeight);
+    painsTarget = clamp(-r.top / travel) * (deckCards.length - 1);
+    painsCurrent = Math.abs(painsCurrent - painsTarget) < 0.001
+      ? painsTarget
+      : painsCurrent + (painsTarget - painsCurrent) * 0.18;
+
+    const activeIdx = Math.min(deckCards.length - 1, Math.round(painsCurrent));
+    painStepBtns.forEach((btn, idx) => btn.classList.toggle('is-active', idx === activeIdx));
+    if (painsProgressFill) {
+      const fill = 0.25 + (painsCurrent / (deckCards.length - 1)) * 0.75;
+      painsProgressFill.style.transform = `scaleX(${fill.toFixed(4)})`;
+    }
+
+    deckCards.forEach((card, i) => {
+      const diff = i - painsCurrent;
+      if (diff <= 0) {
+        // Active or already stacked behind in 3D depth
+        const depth = Math.min(3, -diff);
+        const scale = 1 - depth * 0.055;
+        const y = -depth * 24;
+        const z = -depth * 65;
+        const rx = depth * 3.5;
+        const brightness = Math.max(0.52, 1 - depth * 0.16);
+        card.style.transform = `translate3d(0, ${y.toFixed(1)}px, ${z.toFixed(1)}px) rotateX(${rx.toFixed(2)}deg) scale(${scale.toFixed(4)})`;
+        card.style.opacity = String(depth > 2.6 ? Math.max(0, 1 - (depth - 2.6) * 2.5) : 1);
+        card.style.filter = `brightness(${brightness.toFixed(3)})`;
+        card.style.zIndex = String(10 + i);
+        card.style.pointerEvents = Math.abs(diff) < 0.45 ? 'auto' : 'none';
+      } else {
+        // Volumetric 3D emerge towards viewer from below
+        const enter = clamp(diff);
+        const yPct = enter * 108;
+        const z = enter * 90;
+        const rx = -enter * 16;
+        const scale = 1.04 - (1 - enter) * 0.04;
+        const opacity = enter > 0.92 ? 0 : 1;
+        card.style.transform = `translate3d(0, ${yPct.toFixed(2)}%, ${z.toFixed(1)}px) rotateX(${rx.toFixed(2)}deg) scale(${scale.toFixed(4)})`;
+        card.style.opacity = String(opacity);
+        card.style.filter = 'brightness(1)';
+        card.style.zIndex = String(10 + i);
+        card.style.pointerEvents = 'none';
+      }
+    });
+
+    if (Math.abs(painsCurrent - painsTarget) > 0.001) {
+      stickyRaf = requestAnimationFrame(updateStickyScenes);
+    }
+  }
+
+  // --- Scene B: Scroll-Scrubbed Cutaway (#details, desktop >= 901px) ---
+  if (materialsTrack && !reduced.matches && innerWidth > 900) {
+    const mr = materialsTrack.getBoundingClientRect();
+    const mTravel = Math.max(1, materialsTrack.offsetHeight - innerHeight);
+    if (mr.top <= innerHeight * 0.25 && mr.bottom >= innerHeight * 0.25) {
+      const mProgress = clamp(-mr.top / mTravel);
+      if (materialScrollFill) {
+        materialScrollFill.style.transform = `scaleX(${(0.15 + mProgress * 0.85).toFixed(4)})`;
+      }
+      const idx = Math.min(materialOrder.length - 1, Math.floor(mProgress * materialOrder.length * 0.999));
+      if (idx !== lastMaterialIdx) {
+        lastMaterialIdx = idx;
+        const tab = materialTabs.find(t => t.dataset.material === materialOrder[idx]);
+        if (tab) selectMaterial(tab);
+      }
+    }
+  }
+}
+
+function scheduleSticky() {
+  if (!stickyRaf) stickyRaf = requestAnimationFrame(updateStickyScenes);
+}
+addEventListener('scroll', scheduleSticky, { passive: true });
+addEventListener('resize', scheduleSticky);
+scheduleSticky();
+
+// Click stepper buttons in #pains to smoothly jump to that card's scroll stop
+painStepBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    if (!painsTrack) return;
+    const idx = Number(btn.dataset.painJump);
+    const travel = Math.max(1, painsTrack.offsetHeight - innerHeight);
+    const trackTop = painsTrack.getBoundingClientRect().top + scrollY;
+    const targetY = trackTop + (idx / (deckCards.length - 1)) * travel;
+    window.scrollTo({ top: targetY, behavior: reduced.matches ? 'instant' : 'smooth' });
+  });
+});
+
+// When clicking a material tab on desktop sticky mode, sync scroll position too
+materialTabs.forEach((tab, idx) => {
+  tab.addEventListener('click', () => {
+    lastMaterialIdx = idx;
+    if (materialsTrack && innerWidth > 900 && !reduced.matches) {
+      const travel = Math.max(1, materialsTrack.offsetHeight - innerHeight);
+      const trackTop = materialsTrack.getBoundingClientRect().top + scrollY;
+      const targetY = trackTop + ((idx + 0.15) / materialOrder.length) * travel;
+      window.scrollTo({ top: targetY, behavior: 'smooth' });
+    }
+  });
+});
+
+// 6. Interactive Ergonomics Countertop Height Calculator
+const ergoInput = document.querySelector('#ergo-height');
+const ergoHeightVal = document.querySelector('#ergo-height-val');
+const ergoCm = document.querySelector('#ergo-cm');
+const ergoDiff = document.querySelector('#ergo-diff');
+if (ergoInput && ergoHeightVal && ergoCm && ergoDiff) {
+  function updateErgo(animate = false) {
+    const h = Number(ergoInput.value);
+    const pct = ((h - 150) / (195 - 150)) * 100;
+    ergoInput.style.setProperty('--pct', `${pct.toFixed(1)}%`);
+    // Calibrated ergonomic formula: 160->82, 170->89, 180->93
+    const ideal = Math.round(h * 0.55 - 5.5);
+    ergoHeightVal.textContent = `${h} см`;
+    ergoCm.textContent = `${ideal} см`;
+    const delta = ideal - 85;
+    if (delta > 0) {
+      ergoDiff.textContent = `На +${delta} см выше стандарта 85 см`;
+    } else if (delta < 0) {
+      ergoDiff.textContent = `На ${delta} см ниже стандарта 85 см`;
+    } else {
+      ergoDiff.textContent = 'Совпадает со стандартом 85 см';
+    }
+    if (animate) {
+      ergoCm.classList.remove('is-bump');
+      void ergoCm.offsetWidth;
+      ergoCm.classList.add('is-bump');
+      setTimeout(() => ergoCm.classList.remove('is-bump'), 180);
+    }
+  }
+  ergoInput.addEventListener('input', () => updateErgo(true));
+  updateErgo(false);
+}
+
+// 7. Animated Number Counter for 20+ years and 10 000 ₽
+if (!reduced.matches && 'IntersectionObserver' in window) {
+  const animateNumber = (el, end, suffix, formatter) => {
+    const start = performance.now();
+    const duration = 950;
+    const step = now => {
+      const t = clamp((now - start) / duration);
+      const eased = 1 - Math.pow(1 - t, 3);
+      const val = Math.round(eased * end);
+      el.innerHTML = formatter ? formatter(val) : `${val}${suffix}`;
+      if (t < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  };
+  const expEl = document.querySelector('.founder-experience strong');
+  const monthlyEl = document.querySelector('.budget-monthly strong');
+  const numObs = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      if (entry.target === expEl) animateNumber(expEl, 20, '', v => `${v}<sup>+</sup>`);
+      if (entry.target === monthlyEl) animateNumber(monthlyEl, 10000, '', v => `${v.toLocaleString('ru-RU')} ₽`);
+      numObs.unobserve(entry.target);
+    });
+  }, { threshold: 0.5 });
+  if (expEl) numObs.observe(expEl);
+  if (monthlyEl) numObs.observe(monthlyEl);
+}
+
+// 9. Interactive 3D Pointer Tilt + Glare on volumetric cards (.tilt-card)
+if (matchMedia('(hover: hover) and (pointer: fine)').matches && !reduced.matches) {
+  document.querySelectorAll('.tilt-card').forEach(card => {
+    card.addEventListener('pointermove', e => {
+      const r = card.getBoundingClientRect();
+      const px = (e.clientX - r.left) / r.width;
+      const py = (e.clientY - r.top) / r.height;
+      card.style.setProperty('--gx', `${(px * 100).toFixed(1)}%`);
+      card.style.setProperty('--gy', `${(py * 100).toFixed(1)}%`);
+      if (!card.hasAttribute('data-deck-card')) {
+        const rotY = (px - 0.5) * 9;
+        const rotX = (0.5 - py) * 8;
+        card.style.transform = `perspective(1000px) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg) translateY(-4px)`;
+      }
+    });
+    card.addEventListener('pointerleave', () => {
+      if (!card.hasAttribute('data-deck-card')) card.style.transform = '';
+    });
+  });
+}
+
+// 10. Factory Video Showcase: auto-reveal <video> when assets/factory-video.mp4 exists + modal player
+const factoryVideo = document.querySelector('.factory-video');
+if (factoryVideo) {
+  factoryVideo.addEventListener('canplay', () => factoryVideo.classList.add('is-ready'));
+}
+const videoDialog = document.querySelector('.video-dialog');
+const factoryReelBtn = document.querySelector('[data-factory-reel]');
+if (videoDialog && factoryReelBtn) {
+  factoryReelBtn.addEventListener('click', () => videoDialog.showModal());
+  videoDialog.addEventListener('close', () => {
+    const v = videoDialog.querySelector('video');
+    if (v) v.pause();
+  });
+}
